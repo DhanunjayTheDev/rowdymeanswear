@@ -32,8 +32,7 @@ const allowedOrigins = [process.env.CLIENT_URL, process.env.ADMIN_URL]
 
 app.use(cors({
   origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error('Not allowed by CORS'));
+    callback(null, !origin || allowedOrigins.includes(origin));
   },
   credentials: true,
 }));
